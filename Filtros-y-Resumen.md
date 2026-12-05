@@ -11,7 +11,11 @@ volver a filtrar en cada pantalla por separado.
 ## Vista Resumen
 
 `/resumen` es el cierre de mes: compara plan contra realidad y ayuda a
-preparar el siguiente ciclo. Muestra, para el periodo seleccionado:
+preparar el siguiente ciclo. La cabecera incluye el periodo activo, p. ej.
+**"Resumen mensual · Abril 2026"**, calculado a partir de `year`/`month`
+del periodo seleccionado (si no vienen, cae al mes actual).
+
+Muestra, para el periodo seleccionado:
 
 - **Ingresos** totales
 - **Gastos** totales

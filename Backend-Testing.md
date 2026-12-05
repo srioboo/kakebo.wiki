@@ -8,6 +8,8 @@ instanciado localmente:
 
 ```java
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("dev")
+@TestPropertySource(properties = "spring.sql.init.mode=never")
 class MyTest {
 
     @LocalServerPort
@@ -22,6 +24,14 @@ class MyTest {
 ❌ No uses `@Autowired private WebTestClient webTestClient` — no es un
 bean registrado en Spring Boot 4.x y lanza
 `UnsatisfiedDependencyException`.
+
+**Perfil en tests `@SpringBootTest`**: fuerza `@ActiveProfiles("dev")`
+(H2 en memoria) + `@TestPropertySource(properties =
+"spring.sql.init.mode=never")` para que el contexto no intente aplicar
+los scripts SQL de `prod`/Flyway. Este patrón ya se aplica en
+`KakeboApplicationTests` e `IncomeRestTest`; replícalo en cualquier test
+nuevo con `@SpringBootTest` para evitar fallos de arranque fuera de
+Docker/PostgreSQL.
 
 ## Parsear respuestas JSON
 

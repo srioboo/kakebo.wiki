@@ -63,10 +63,10 @@ npm run test:e2e     # Playwright (build + preview antes)
 npm run build        # build de producción
 ```
 
-> Nota conocida: `npm run test:unit` puede fallar en
-> `src/routes/page.svelte.test.ts` por `@apply` dentro de `@keyframes`
-> con Tailwind v4. Verifica la compilación de PostCSS/Tailwind antes de
-> tocar tests de UI.
+> `src/routes/page.svelte.test.ts` comprueba el encabezado "Resumen
+> mensual · {mes} {año}" con el periodo dinámico — si cambias el cálculo
+> de `currentMonth` en `+page.svelte`, actualiza también este test. Ver
+> [[Filtros-y-Resumen]].
 
 Ver [[Contrato-API]] para la forma exacta de `Expense`/`Income` que
 consume `api.ts`.
